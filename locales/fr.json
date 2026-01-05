@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "Nutsa - Brand Guidelines System",
+    "description": "Découvrez l'identité visuelle Nutsa : notre Design System 3.0 avec palette de couleurs, typographie, composants UI et directives de marque pour une pâte à tartiner gourmande et naturelle.",
+    "keywords": "Nutsa, brand guidelines, design system, pâte à tartiner, identité visuelle, charte graphique"
+  },
+  "nav": {
+    "designSystem": "Design System 3.0",
+    "switchLanguage": "🇫🇷 FR",
+    "foundations": "Fondations",
+    "system": "Système",
+    "communication": "Communication"
+  },
+  "sections": {
+    "brand": {
+      "title": "1. Identité de Marque",
+      "story": {
+        "title": "L'Histoire",
+        "content": "NUTSA est bien plus qu'une pâte à tartiner. C'est l'invitation à un moment de douceur partagée."
+      },
+      "mission": {
+        "title": "Notre Mission",
+        "content": "Transformer chaque petit-déjeuner en une fête gourmande et naturelle."
+      },
+      "archetype": {
+        "title": "Archétype",
+        "name": "L'Innocent",
+        "description": "Optimiste, honnête, pur et joyeux. Nous sommes l'ami qui vous veut du bien."
+      },
+      "values": {
+        "gourmandise": "Gourmandise",
+        "naturalite": "Naturalité",
+        "joie": "Joie",
+        "partage": "Partage"
+      }
+    },
+    "logo": {
+      "title": "2. Logotype"
+    },
+    "color": {
+      "title": "3. Couleurs"
+    },
+    "typography": {
+      "title": "4. Typographie"
+    },
+    "layout": {
+      "title": "5. Layout & Spacing"
+    },
+    "photography": {
+      "title": "6. Photographie"
+    },
+    "iconography": {
+      "title": "7. Iconographie"
+    },
+    "components": {
+      "title": "8. Composants UI"
+    },
+    "motion": {
+      "title": "9. Mouvement"
+    },
+    "voice": {
+      "title": "10. Ton de Voix"
+    },
+    "applications": {
+      "title": "11. Applications"
+    }
+  },
+  "hero": {
+    "badge": "Design System 3.0",
+    "title": "Nutsa",
+    "subtitle": "Premium",
+    "description": "L'art de la gourmandise visuelle. Une expérience immersive, naturelle et irrésistible.",
+    "cta": {
+      "start": "Commencer",
+      "components": "Composants UI"
+    },
+    "badge_premium": {
+      "label": "Ambiance",
+      "value": "Premium"
+    }
+  },
+  "footer": {
+    "copyright": "© 2024 Nutsa Brand Systems. Tous droits réservés."
+  }
+}

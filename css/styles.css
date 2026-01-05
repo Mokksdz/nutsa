@@ -1,0 +1,591 @@
+/* =========================================
+   NUTSA Brand Guidelines - Styles
+   ========================================= */
+
+/* Root Variables */
+:root {
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-surface: rgba(255, 255, 255, 0.7);
+    --glass-blur: 20px;
+    
+    /* Brand Colors */
+    --nutsa-red: #ed1d25;
+    --nutsa-red-light: #ff4d4d;
+    --nutsa-red-dark: #c41219;
+    --nutsa-green: #6BB338;
+    --nutsa-green-light: #84cc4e;
+    --nutsa-blue: #27277b;
+    --nutsa-blue-light: #4a4a9b;
+    --nutsa-blue-pale: #e5f3fc;
+    --nutsa-beige: #FDFBF7;
+    --nutsa-cream: #FFF8E1;
+}
+
+/* Base Body Styles */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FDFBF7;
+    color: #27277b;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(237, 29, 37, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(107, 179, 56, 0.03) 0%, transparent 25%),
+        radial-gradient(#27277b 0.5px, transparent 0.5px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+.brand-font {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* =========================================
+   Premium Scrollbar
+   ========================================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(39, 39, 123, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(39, 39, 123, 0.15);
+    border-radius: 10px;
+    border: 2px solid #FDFBF7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(39, 39, 123, 0.25);
+}
+
+/* =========================================
+   Premium Glassmorphism
+   ========================================= */
+.glass {
+    background: var(--glass-surface);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--box-shadow-glass);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.01),
+        0 2px 4px -1px rgba(0, 0, 0, 0.01),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.85);
+    transform: translateY(-4px) scale(1.005);
+    box-shadow:
+        0 20px 25px -5px rgba(39, 39, 123, 0.05),
+        0 10px 10px -5px rgba(39, 39, 123, 0.02),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 1);
+}
+
+/* =========================================
+   Typography Enhancements
+   ========================================= */
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* =========================================
+   Organic Shape for Hero Image
+   ========================================= */
+.blob-mask {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    overflow: hidden;
+}
+
+/* Alternative shapes - uncomment to use */
+/*.blob-mask-circle {
+    border-radius: 50%;
+    overflow: hidden;
+}*/
+
+/*.blob-mask-rounded {
+    border-radius: 3rem;
+    overflow: hidden;
+}*/
+
+/* =========================================
+   Language Toggle - Strict Separation
+   ========================================= */
+html:not([lang="ar"]) .lang-ar {
+    display: none !important;
+}
+
+html[lang="ar"] .lang-fr {
+    display: none !important;
+}
+
+html[lang="ar"] {
+    direction: rtl;
+}
+
+html[lang="ar"] body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+html[lang="ar"] .brand-font {
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* RTL Sidebar Positioning */
+html[lang="ar"] nav.sidebar-nav {
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+html[lang="ar"] main {
+    margin-right: 22rem !important;
+    margin-left: 0 !important;
+}
+
+@media (max-width: 1024px) {
+    html[lang="ar"] main {
+        margin-right: 0 !important;
+    }
+}
+
+/* =========================================
+   Mobile Menu
+   ========================================= */
+.mobile-menu-btn {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .sidebar-nav {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .sidebar-nav.open {
+        transform: translateX(0);
+    }
+    
+    html[lang="ar"] .sidebar-nav {
+        transform: translateX(100%);
+    }
+    
+    html[lang="ar"] .sidebar-nav.open {
+        transform: translateX(0);
+    }
+    
+    .mobile-overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    .mobile-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* =========================================
+   Scroll Animations
+   ========================================= */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-on-scroll.delay-100 { transition-delay: 0.1s; }
+.animate-on-scroll.delay-200 { transition-delay: 0.2s; }
+.animate-on-scroll.delay-300 { transition-delay: 0.3s; }
+.animate-on-scroll.delay-400 { transition-delay: 0.4s; }
+
+/* =========================================
+   Skip Link (Accessibility)
+   ========================================= */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--nutsa-blue);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0 0 1rem 1rem;
+    z-index: 9999;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* =========================================
+   Image Lazy Loading Placeholder
+   ========================================= */
+.lazy-image {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.lazy-image.loaded {
+    animation: none;
+    background: transparent;
+}
+
+/* =========================================
+   Scroll Progress Bar
+   ========================================= */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--nutsa-red), var(--nutsa-green));
+    z-index: 9999;
+    transition: width 0.1s ease-out;
+}
+
+/* =========================================
+   Copy to Clipboard Button
+   ========================================= */
+.copy-btn {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+    transform: scale(1.05);
+}
+
+.copy-btn::after {
+    content: 'Copié!';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: #27277b;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.copy-btn.copied::after {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+/* =========================================
+   Dark Mode
+   ========================================= */
+html.dark body {
+    background-color: #1a1a2e;
+    color: #e5e5e5;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(237, 29, 37, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(107, 179, 56, 0.05) 0%, transparent 25%),
+        radial-gradient(rgba(255,255,255,0.03) 0.5px, transparent 0.5px);
+}
+
+html.dark .glass,
+html.dark .glass-card {
+    background: rgba(30, 30, 50, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .glass-card:hover {
+    background: rgba(40, 40, 60, 0.9);
+}
+
+html.dark .text-nutsa-blue {
+    color: #8888cc;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+    color: #a0a0b0;
+}
+
+html.dark .bg-white {
+    background-color: #2a2a3e;
+}
+
+html.dark .border-gray-200 {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   Search Modal
+   ========================================= */
+.search-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    z-index: 9998;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 15vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.search-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-box {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transform: translateY(-20px) scale(0.95);
+    transition: all 0.3s ease;
+}
+
+.search-modal.open .search-box {
+    transform: translateY(0) scale(1);
+}
+
+html.dark .search-box {
+    background: #2a2a3e;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1.5rem;
+    border: none;
+    font-size: 1.25rem;
+    background: transparent;
+    outline: none;
+}
+
+.search-results {
+    max-height: 400px;
+    overflow-y: auto;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.search-result-item {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-result-item:hover {
+    background: rgba(39, 39, 123, 0.05);
+}
+
+html.dark .search-result-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   Logo Clearspace Grid
+   ========================================= */
+.logo-clearspace {
+    position: relative;
+    display: inline-block;
+}
+
+.logo-clearspace::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    border: 2px dashed rgba(237, 29, 37, 0.4);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.logo-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(39, 39, 123, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39, 39, 123, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+/* =========================================
+   Download Button
+   ========================================= */
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #27277b, #4a4a9b);
+    color: white;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(39, 39, 123, 0.4);
+}
+
+.download-btn svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* =========================================
+   Color Palette Generator
+   ========================================= */
+.palette-generator {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.5);
+    border-radius: 1rem;
+}
+
+.palette-swatch {
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+}
+
+.palette-swatch:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.palette-swatch.selected {
+    outline: 3px solid white;
+    box-shadow: 0 0 0 6px #27277b;
+}
+
+/* =========================================
+   Print Styles
+   ========================================= */
+@media print {
+    .sidebar-nav,
+    .mobile-menu-btn,
+    .mobile-overlay,
+    .scroll-progress,
+    .skip-link,
+    .download-btn,
+    button {
+        display: none !important;
+    }
+    
+    main {
+        margin-left: 0 !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .glass-card {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+    
+    section {
+        page-break-inside: avoid;
+    }
+    
+    h2 {
+        page-break-after: avoid;
+    }
+}
+
+/* =========================================
+   WCAG Contrast Badges
+   ========================================= */
+.wcag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.wcag-aaa {
+    background: #22c55e;
+    color: white;
+}
+
+.wcag-aa {
+    background: #eab308;
+    color: black;
+}
+
+.wcag-fail {
+    background: #ef4444;
+    color: white;
+}
+
+/* =========================================
+   Active Nav Link
+   ========================================= */
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.6);
+    color: #27277b;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transform: translateX(4px);
+}
+
+html[lang="ar"] .nav-link.active {
+    transform: translateX(-4px);
+}
